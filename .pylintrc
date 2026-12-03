@@ -1,0 +1,23 @@
+[MASTER]
+ignore=test_maze.py
+
+[MESSAGES CONTROL]
+disable=
+    too-few-public-methods,
+    too-many-arguments,
+    too-many-positional-arguments,
+    too-many-locals,
+    too-many-statements,
+    too-many-branches,
+    too-many-return-statements,
+    unused-argument,
+    invalid-name,
+    line-too-long,
+    duplicate-code
+
+[FORMAT]
+max-line-length=120
+
+[REPORTS]
+reports=yes
+score=yes
