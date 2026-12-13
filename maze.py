@@ -302,16 +302,14 @@ class Maze:
     def to_text(self) -> str:
         """Возвращает текстовое представление лабиринта.
 
-        Внешние стены открываются для входа и выхода, кроме лабиринта 1x1
-        (у него одна клетка, и вход/выход не имеют смысла).
+        Внешние стены открываются для входа и выхода (в том числе для 1x1).
 
         Returns:
             Строки лабиринта, разделённые переводом строки.
         """
         grid = [row[:] for row in self.list_maze]
-        if self.height > 1 or self.width > 1:
-            grid[0][1] = self.PASS
-            grid[-1][-2] = self.PASS
+        grid[0][1] = self.PASS
+        grid[-1][-2] = self.PASS
         return "\n".join("".join(row) for row in grid)
 
     def save_text(self, path: str) -> None:
@@ -375,21 +373,20 @@ class Maze:
                         fill=wall_color,
                     )
 
-        # Рисуем внешний вход и выход поверх стен (кроме 1x1)
-        if self.height > 1 or self.width > 1:
-            draw.rectangle(
-                [1 * cell_size, 0, 2 * cell_size - 1, cell_size - 1],
-                fill=pass_color,
-            )
-            draw.rectangle(
-                [
-                    (cols - 2) * cell_size,
-                    (rows - 1) * cell_size,
-                    (cols - 1) * cell_size - 1,
-                    rows * cell_size - 1,
-                ],
-                fill=pass_color,
-            )
+        # Рисуем внешний вход и выход поверх стен (всегда)
+        draw.rectangle(
+            [1 * cell_size, 0, 2 * cell_size - 1, cell_size - 1],
+            fill=pass_color,
+        )
+        draw.rectangle(
+            [
+                (cols - 2) * cell_size,
+                (rows - 1) * cell_size,
+                (cols - 1) * cell_size - 1,
+                rows * cell_size - 1,
+            ],
+            fill=pass_color,
+        )
 
         if show_way and self.list_way:
             for r, c in self.list_way:
@@ -546,21 +543,20 @@ class Maze:
                             [x0, y0, x0 + cell_size - 1, y0 + cell_size - 1],
                             fill=(200, 200, 200),
                         )
-            # Внешний вход/выход (кроме 1x1)
-            if self.height > 1 or self.width > 1:
-                draw.rectangle(
-                    [1 * cell_size, 0, 2 * cell_size - 1, cell_size - 1],
-                    fill=(255, 255, 255),
-                )
-                draw.rectangle(
-                    [
-                        (cols - 2) * cell_size,
-                        (rows - 1) * cell_size,
-                        (cols - 1) * cell_size - 1,
-                        rows * cell_size - 1,
-                    ],
-                    fill=(255, 255, 255),
-                )
+            # Внешний вход/выход 
+            draw.rectangle(
+                [1 * cell_size, 0, 2 * cell_size - 1, cell_size - 1],
+                fill=(255, 255, 255),
+            )
+            draw.rectangle(
+                [
+                    (cols - 2) * cell_size,
+                    (rows - 1) * cell_size,
+                    (cols - 1) * cell_size - 1,
+                    rows * cell_size - 1,
+                ],
+                fill=(255, 255, 255),
+            )
             for r, c in way:
                 x0, y0 = c * cell_size, r * cell_size
                 draw.rectangle(
